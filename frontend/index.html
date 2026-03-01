@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tomato Leaf Disease Detection</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #d4fc79, #96e6a1);
+            text-align: center;
+            padding: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 700px;
+            margin: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        button {
+            padding: 10px 20px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 8px;
+        }
+
+        img {
+            margin-top: 20px;
+            width: 300px;
+            border-radius: 10px;
+        }
+
+        .healthy {
+            color: green;
+            font-weight: bold;
+        }
+
+        .diseased {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🍅 Tomato Leaf Disease Detection</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <br><br>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <hr>
+        <h2>Leaf Status:
+            {% if leaf_status == "Healthy" %}
+                <span class="healthy">Healthy</span>
+            {% else %}
+                <span class="diseased">Diseased</span>
+            {% endif %}
+        </h2>
+
+        <h3>Disease: {{ prediction }}</h3>
+        <h3>Model Confidence: {{ confidence }}%</h3>
+
+        <h3>🔍 Confirmed Based On:</h3>
+        <ul>
+            {% for feature in features %}
+                <li>{{ feature }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Cause:</h3>
+        <p>{{ cause }}</p>
+
+        <h3>Treatment:</h3>
+        <p>{{ treatment }}</p>
+
+        <img src="{{ image_path }}">
+    {% endif %}
+</div>
+
+</body>
+</html>

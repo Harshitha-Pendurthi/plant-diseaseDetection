@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tomato Leaf Disease Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🍅 Tomato Leaf Disease Detection</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <br><br>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if stage %}
+
+        <div class="stage-box">
+
+            <h2>Step 1: Leaf Classification</h2>
+
+            {% if stage == "healthy" %}
+                <div class="healthy-box">
+                    Healthy Leaf ✅ <br>
+                    Confidence: {{ confidence }}%
+                </div>
+            {% endif %}
+
+            {% if stage == "diseased" %}
+                <div class="diseased-box">
+                    Diseased Leaf ❌ <br>
+                    Confidence: {{ confidence }}%
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <h2>Step 2: Disease Analysis</h2>
+
+                <div class="analysis-row">
+                    <div class="analysis-box">
+                        <h3>Type</h3>
+                        <p>{{ disease }}</p>
+                    </div>
+
+                    <div class="analysis-box">
+                        <h3>Cause</h3>
+                        <p>{{ cause }}</p>
+                    </div>
+
+                    <div class="analysis-box">
+                        <h3>Disease %</h3>
+                        <p>{{ severity }}%</p>
+                    </div>
+                </div>
+
+                <div class="treatment-center">
+                    <div class="treatment-box">
+                        <h3>💊 Recommended Treatment</h3>
+                        <ul>
+                            {% for item in remedy %}
+                                <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            {% endif %}
+
+        </div>
+
+        <div class="image-grid">
+            <div class="image-card">
+                <img src="{{ url_for('static', filename='uploads/' + image) }}">
+            </div>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
